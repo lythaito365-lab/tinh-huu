@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>QUÂN SỰ THẾ GIỚI - Tính tuổi nghỉ hưu và lương hưu 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700;800&display=swap">
+<style>
+:root{
+  color-scheme:light;
+  --bg:#eef2f6;--surface:#ffffff;--ink:#12202c;--muted:#566574;--line:#d3dce5;
+  --accent:#b3122b;--accent-ink:#ffffff;--soft:#f6e8ea;--ok:#0d6b4a;--warn:#8a5a00;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){color-scheme:dark;--bg:#0f171f;--surface:#18232e;--ink:#e9eff5;--muted:#9fb0c0;--line:#2b3a48;--accent:#ff5a70;--accent-ink:#1a0408;--soft:#3a1a22;--ok:#5fd6a4;--warn:#f0c264}
+}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0f171f;--surface:#18232e;--ink:#e9eff5;--muted:#9fb0c0;--line:#2b3a48;--accent:#ff5a70;--accent-ink:#1a0408;--soft:#3a1a22;--ok:#5fd6a4;--warn:#f0c264}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 "Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:560px;margin:0 auto;padding:20px 16px 40px}
+.brand{margin:0;font-weight:800;font-size:1.05rem;color:var(--accent);padding-bottom:10px;border-bottom:2px solid var(--accent);display:inline-block}
+h1{font-size:1.5rem;line-height:1.25;margin:4px 0 6px;font-weight:800}
+.lead{color:var(--muted);margin:0 0 18px;font-size:.95rem}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--bg);padding:4px;border-radius:12px}
+.seg button{font:inherit;font-weight:500;border:0;border-radius:9px;padding:10px;background:transparent;color:var(--muted);cursor:pointer}
+.seg button[aria-pressed="true"],.seg button[aria-selected="true"]{background:var(--surface);color:var(--ink);box-shadow:0 0 0 1px var(--line);font-weight:700}
+.seg button:focus-visible,input:focus-visible,summary:focus-visible,.go:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.lbl{display:block;font-weight:700;margin:14px 0 6px;font-size:.92rem}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+input[type=text],input[type=number]{width:100%;font:inherit;font-size:1rem;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink)}
+.hint{color:var(--muted);font-size:.84rem;margin:6px 0 0}
+.go{display:block;width:100%;margin-top:16px;font:inherit;font-weight:700;border:0;border-radius:11px;padding:13px;background:var(--accent);color:var(--accent-ink);cursor:pointer}
+.out{margin-top:16px;padding:16px;border-radius:12px;background:var(--soft)}
+.out[hidden]{display:none}
+.big{font-size:2rem;font-weight:800;line-height:1.15;margin:0}
+.sub{margin:4px 0 0;color:var(--muted);font-size:.92rem}
+.kv{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid var(--line);font-size:.93rem}
+.kv:first-of-type{margin-top:12px}
+.kv b{text-align:right}
+.err{color:var(--accent);font-weight:500;margin:10px 0 0}
+.note{font-size:.84rem;color:var(--muted)}
+.warn{color:var(--warn);font-weight:500}
+details{border-top:1px solid var(--line);padding:10px 0}
+details:first-of-type{margin-top:6px}
+summary{cursor:pointer;font-weight:700;font-size:.93rem}
+.tbl{overflow-x:auto;margin-top:8px}
+table{border-collapse:collapse;width:100%;font-size:.88rem}
+th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+footer{font-size:.8rem;color:var(--muted);margin-top:8px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+  <p class="brand">Kênh QUÂN SỰ THẾ GIỚI</p>
+  <h1>Tính tuổi nghỉ hưu và lương hưu</h1>
+  <p class="lead">Dành cho người lao động nam và nữ tại Việt Nam, điều kiện lao động bình thường. Cập nhật theo quy định hiện hành đến tháng 12/2026.</p>
+
+  <div class="card">
+    <span class="lbl" style="margin-top:0">Giới tính</span>
+    <div class="seg" id="sex">
+      <button type="button" data-v="m" aria-pressed="true">Nam</button>
+      <button type="button" data-v="f" aria-pressed="false">Nữ</button>
+    </div>
+    <div class="seg" id="tabs" role="tablist" style="margin-top:14px">
+      <button type="button" role="tab" data-t="age" aria-selected="true">Tuổi nghỉ hưu</button>
+      <button type="button" role="tab" data-t="pen" aria-selected="false">Lương hưu</button>
+    </div>
+
+    <section id="p-age" style="margin-top:6px">
+      <span class="lbl">Tháng và năm sinh (dương lịch)</span>
+      <div class="row">
+        <input id="bm" type="number" inputmode="numeric" min="1" max="12" placeholder="Tháng, ví dụ 5" aria-label="Tháng sinh">
+        <input id="by" type="number" inputmode="numeric" min="1940" max="2010" placeholder="Năm, ví dụ 1970" aria-label="Năm sinh">
+      </div>
+      <button class="go" type="button" id="goAge">Tính tuổi nghỉ hưu</button>
+      <p class="err" id="eAge" hidden></p>
+      <div class="out" id="oAge" hidden>
+        <p class="big" id="aAge"></p>
+        <p class="sub" id="aWhen"></p>
+        <div class="kv"><span>Đủ tuổi nghỉ hưu vào</span><b id="aDate"></b></div>
+        <div class="kv"><span>Thời gian còn lại</span><b id="aLeft"></b></div>
+      </div>
+    </section>
+
+    <section id="p-pen" hidden style="margin-top:6px">
+      <span class="lbl">Thời gian đóng BHXH</span>
+      <div class="row">
+        <input id="py" type="number" inputmode="numeric" min="0" max="50" placeholder="Số năm" aria-label="Số năm đóng">
+        <input id="pm" type="number" inputmode="numeric" min="0" max="11" placeholder="Số tháng lẻ" aria-label="Số tháng lẻ">
+      </div>
+      <span class="lbl">Mức bình quân tiền lương đóng BHXH (đồng/tháng)</span>
+      <input id="ps" type="text" inputmode="numeric" placeholder="Ví dụ 10.000.000" aria-label="Mức bình quân tiền lương đóng BHXH">
+      <p class="hint">Đây là số bình quân đã điều chỉnh theo hệ số trượt giá. Xem quá trình đóng trên VssID hoặc hỏi cơ quan BHXH nơi bạn tham gia.</p>
+      <button class="go" type="button" id="goPen">Tính lương hưu</button>
+      <p class="err" id="ePen" hidden></p>
+      <div class="out" id="oPen" hidden>
+        <p class="big" id="rMoney"></p>
+        <p class="sub" id="rSub"></p>
+        <div class="kv"><span>Thời gian đóng tính lương hưu</span><b id="rYears"></b></div>
+        <div class="kv"><span>Tỷ lệ hưởng</span><b id="rRate"></b></div>
+        <div class="kv" id="rLumpRow" hidden><span>Trợ cấp một lần</span><b id="rLump"></b></div>
+        <p class="note" id="rNote" style="margin-bottom:0"></p>
+      </div>
+    </section>
+  </div>
+
+  <div class="card">
+    <details>
+      <summary>Bảng lộ trình tuổi nghỉ hưu 2021 đến 2035</summary>
+      <div class="tbl"><table><thead><tr><th>Năm nghỉ hưu</th><th>Nam</th><th>Nữ</th></tr></thead><tbody id="road"></tbody></table></div>
+    </details>
+    <details>
+      <summary>Cách tính lương hưu</summary>
+      <p class="note"><b>Điều kiện:</b> đủ tuổi nghỉ hưu và có từ đủ 15 năm đóng BHXH (cả nam và nữ).</p>
+      <p class="note"><b>Nữ:</b> 45% mức bình quân tiền lương ứng với 15 năm đóng, mỗi năm thêm 2%, tối đa 75% (30 năm).</p>
+      <p class="note"><b>Nam:</b> từ 20 năm trở lên hưởng 45%, mỗi năm thêm 2%, tối đa 75% (35 năm). Nam đóng từ 15 đến dưới 20 năm hưởng 40%, mỗi năm thêm 1%.</p>
+      <p class="note"><b>Tháng lẻ:</b> từ 1 đến 6 tháng tính nửa năm, từ 7 đến 11 tháng tính một năm.</p>
+      <p class="note"><b>Trợ cấp một lần:</b> đóng vượt số năm ứng với mức 75% thì mỗi năm vượt được thêm 0,5 tháng mức bình quân tiền lương.</p>
+    </details>
+    <details>
+      <summary>Mức bình quân tiền lương: tính theo bao nhiêu năm?</summary>
+      <p class="note">Người đóng BHXH theo chế độ tiền lương do Nhà nước quy định lấy bình quân các năm cuối, tùy thời điểm bắt đầu tham gia:</p>
+      <div class="tbl"><table><thead><tr><th>Bắt đầu tham gia</th><th>Bình quân</th></tr></thead><tbody>
+        <tr><td>Trước 01/01/1995</td><td>5 năm cuối</td></tr>
+        <tr><td>1995 đến 2000</td><td>6 năm cuối</td></tr>
+        <tr><td>2001 đến 2006</td><td>8 năm cuối</td></tr>
+        <tr><td>2007 đến 2015</td><td>10 năm cuối</td></tr>
+        <tr><td>2016 đến 2019</td><td>15 năm cuối</td></tr>
+        <tr><td>2020 đến 2024</td><td>20 năm cuối</td></tr>
+        <tr><td>Từ 01/01/2025</td><td>Toàn bộ thời gian đóng</td></tr>
+      </tbody></table></div>
+      <p class="note">Người đóng theo mức lương do người sử dụng lao động quyết định tính bình quân toàn bộ thời gian đóng. Người đóng theo cả hai chế độ có cách tính riêng, hãy hỏi cơ quan BHXH.</p>
+    </details>
+  </div>
+
+  <footer>
+    <p>Công cụ chỉ mang tính tham khảo cho trường hợp nghỉ hưu trong điều kiện lao động bình thường, tham gia BHXH bắt buộc. Công cụ chưa tính các trường hợp nghỉ hưu sớm (công việc nặng nhọc, độc hại, suy giảm khả năng lao động) và các đợt điều chỉnh lương hưu sau này. Kết quả chính thức do cơ quan BHXH xác định.</p>
+    <p>Căn cứ: Bộ luật Lao động 2019 (Điều 169), Nghị định 135/2020/NĐ-CP, Luật BHXH 2024 (Điều 64, 66, 72).</p>
+  </footer>
+</main>
+
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id)};
+  var sex='m';
+  function ageM(T,s){
+    if(s==='m'){return T<=2020?720:(T>=2028?744:720+3*(T-2020));}
+    return T<=2020?660:(T>=2035?720:660+4*(T-2020));
+  }
+  function ym(m){var y=Math.floor(m/12),r=m%12;return (y?y+' tuổi':'')+(r?(y?' ':'')+r+' tháng':'');}
+  function fmtAge(m){var y=Math.floor(m/12),r=m%12;return y+' tuổi'+(r?' '+r+' tháng':'');}
+  function fmtDur(m){var y=Math.floor(m/12),r=m%12,a=[];if(y)a.push(y+' năm');if(r)a.push(r+' tháng');return a.join(' ')||'0 tháng';}
+  function money(n){return Math.round(n).toLocaleString('vi-VN')+' đồng';}
+
+  // tabs & sex
+  document.querySelectorAll('#sex button').forEach(function(b){
+    b.addEventListener('click',function(){
+      sex=b.dataset.v;
+      document.querySelectorAll('#sex button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
+      $('oAge').hidden=true;$('oPen').hidden=true;
+    });
+  });
+  document.querySelectorAll('#tabs button').forEach(function(b){
+    b.addEventListener('click',function(){
+      document.querySelectorAll('#tabs button').forEach(function(x){x.setAttribute('aria-selected',x===b?'true':'false')});
+      $('p-age').hidden=b.dataset.t!=='age';$('p-pen').hidden=b.dataset.t!=='pen';
+    });
+  });
+
+  // retirement age
+  $('goAge').addEventListener('click',function(){
+    var m=parseInt($('bm').value,10),y=parseInt($('by').value,10),e=$('eAge');
+    $('oAge').hidden=true;e.hidden=true;
+    if(!(m>=1&&m<=12)||!(y>=1940&&y<=2010)){e.textContent='Nhập tháng sinh từ 1 đến 12 và năm sinh từ 1940 đến 2010.';e.hidden=false;return;}
+    var birth=y*12+(m-1),found=null;
+    for(var T=1990;T<=2100;T++){
+      var d=birth+ageM(T,sex);
+      if(Math.floor(d/12)===T){found={T:T,d:d};break;}
+    }
+    if(!found){var a=ageM(2100,sex);found={T:Math.floor((birth+a)/12),d:birth+a};}
+    var age=ageM(found.T,sex),d=found.d,now=new Date(),cur=now.getFullYear()*12+now.getMonth();
+    $('aAge').textContent=fmtAge(age);
+    $('aWhen').textContent=(sex==='m'?'Nam':'Nữ')+' sinh tháng '+m+'/'+y;
+    $('aDate').textContent='Tháng '+(d%12+1)+'/'+Math.floor(d/12);
+    var diff=d-cur;
+    $('aLeft').textContent=diff>0?fmtDur(diff):(diff===0?'Tháng này':'Đã đủ tuổi từ '+fmtDur(-diff)+' trước');
+    $('oAge').hidden=false;
+  });
+
+  // pension
+  var ps=$('ps');
+  ps.addEventListener('input',function(){
+    var v=ps.value.replace(/\D/g,'').slice(0,12);
+    ps.value=v?Number(v).toLocaleString('vi-VN'):'';
+  });
+  $('goPen').addEventListener('click',function(){
+    var y=parseInt($('py').value,10)||0,mo=parseInt($('pm').value,10)||0,
+        sal=parseInt(ps.value.replace(/\D/g,''),10)||0,e=$('ePen');
+    $('oPen').hidden=true;e.hidden=true;
+    if(y<0||y>50||mo<0||mo>11){e.textContent='Nhập số năm từ 0 đến 50 và số tháng lẻ từ 0 đến 11.';e.hidden=false;return;}
+    if(!sal){e.textContent='Nhập mức bình quân tiền lương đóng BHXH.';e.hidden=false;return;}
+    var Y=y+(mo===0?0:(mo<=6?0.5:1));
+    if(Y<15){e.textContent='Chưa đủ 15 năm đóng BHXH nên chưa đủ điều kiện hưởng lương hưu. Bạn có thể đóng tiếp cho đủ 15 năm hoặc tìm hiểu quy định nhận BHXH một lần tại cơ quan BHXH.';e.hidden=false;return;}
+    var rate,maxY;
+    if(sex==='f'){rate=45+2*(Y-15);maxY=30;}
+    else if(Y<20){rate=40+1*(Y-15);maxY=35;}
+    else{rate=45+2*(Y-20);maxY=35;}
+    rate=Math.min(rate,75);
+    var pension=sal*rate/100,extra=Math.max(0,Y-maxY),lump=extra*0.5*sal;
+    $('rMoney').textContent=money(pension)+'/tháng';
+    $('rSub').textContent='Lương hưu hằng tháng ước tính, chưa gồm các đợt điều chỉnh sau này';
+    $('rYears').textContent=(Y%1?Y.toString().replace('.',','):Y)+' năm';
+    $('rRate').textContent=(rate%1?rate.toFixed(1).replace('.',','):rate)+'%';
+    $('rLumpRow').hidden=!(extra>0);
+    if(extra>0)$('rLump').textContent=money(lump);
+    $('rNote').textContent=rate>=75?'Bạn đã đạt mức hưởng tối đa 75%.':'Mức hưởng tối đa 75% khi đóng đủ '+maxY+' năm.';
+    $('oPen').hidden=false;
+  });
+
+  // roadmap table
+  var tb=$('road'),h='';
+  for(var T=2021;T<=2035;T++){h+='<tr><td>'+T+'</td><td>'+fmtAge(ageM(T,'m'))+'</td><td>'+fmtAge(ageM(T,'f'))+'</td></tr>';}
+  tb.innerHTML=h;
+})();
+</script>
+</body>
+</html>
